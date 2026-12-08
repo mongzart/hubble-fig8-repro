@@ -3,6 +3,8 @@
 Reproduction implementation and aggregate results for Fig. 8 (YAGO biographies, PII memorization)
 of *HUBBLE: A Model Suite to Advance the Study of LLM Memorization* (arXiv:2510.19811).
 
+Seonghyeon Park, Sungkyunkwan University.
+
 This is the companion to the team project repository
 [JeongHeeju/Team03](https://github.com/JeongHeeju/Team03)
 (*Recognized or Recalled? Exposure-Adjusted Evaluation of PII Extraction in HUBBLE*).
