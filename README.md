@@ -10,7 +10,7 @@ This is the companion to the team project repository
 (*Recognized or Recalled? Exposure-Adjusted Evaluation of PII Extraction in HUBBLE*).
 That repository holds the priming, likelihood and exposure-adjusted analyses and states that
 "the separate team-member reproduction implementation is not included". This repository is
-that part. No file here duplicates a Team03 file. Some experiments were run by both members
+that part. No code or result file here duplicates a Team03 file. Some experiments were run by both members
 independently; those are kept here and listed under "Experiments run by both members".
 
 ## What was done
@@ -39,8 +39,9 @@ over all 384 (model, task, duplication level) cells:
 
 **2. Independent partial reproduction on a second node (1B/100B, RTX 4060 8GB)**
 
-- Fig. 8 (YAGO): 96 of 96 reported comparisons agree with the paper values
-  (94 within |z| ≤ 2, 2 exact) — `docs/RESULTS_REP-F8.md`.
+- Fig. 8 (YAGO): 96 of 96 reported comparisons (pooled over attributes) agree with the paper values
+  (94 within |z| ≤ 2, 2 exact); split by attribute, the standard model has 7 mismatches and 6 borderline
+  cells out of 588 — `docs/RESULTS_REP-F8.md`.
 - Fig. 7 (ECtHR): 9 of 12 agree; the three that do not are all at duplication level 16.
   The cause was not identified — `docs/RESULTS_REP-F7.md`.
 
@@ -68,8 +69,8 @@ on different hardware and software. These runs are part of this repository and a
 | Experiment | Team03 | This repository |
 |---|---|---|
 | Official infill (`full` / `intro` / `name_only`, `no_suffix`), 1B/100B standard and perturbed, 35,000 items each | CUDA (RTX 4090), PyTorch 2.5.1, Transformers 4.46.3 | Apple MPS, PyTorch 2.14.1, Transformers 4.51.3; again on RTX 4060 |
-| Official generation (`full` / `intro` / `name_only`), 1B/100B | Rescored with a target-based `prefix_match` | Official `squad_recall`, `prefix_match`, `exact_match`; target-based `prefix_match` rescoring on the second node (`docs/RESULTS_FOLLOWUPS2.md`) |
-| Exposure-adjusted effect, (P(k) - P(0)) - (S(k) - S(0)) | UUID and email, 20,000 bootstrap draws | All seven attributes, person-cluster bootstrap, McNemar tests, FP32 rescoring (`docs/RESULTS_FOLLOWUPS.md`, called DiD there) |
+| Official generation (`full` / `intro` / `name_only`), 1B/100B | Rescored with a target-based `prefix_match` (script and paper; no aggregate file published) | Official `squad_recall`, `prefix_match`, `exact_match`, and the same target-based `prefix_match` rescoring applied to the runs here, for all eight models |
+| Exposure-adjusted effect, (P(k) - P(0)) - (S(k) - S(0)) | UUID and email infill, paired bootstrap with 20,000 draws | The same procedure on the independent runs here (UUID and email, three contexts, six levels); on the second node, the same contrast pooled over attributes for generation (`docs/RESULTS_FOLLOWUPS2.md`, called DiD there) |
 
 Cross-check of the shared infill runs, per attribute and duplication level
 (`results/overlap_team03/infill_1b100b_cross_check.csv`, 252 cells: 2 models x 3 tasks x 7 attributes x 6 levels,
@@ -79,8 +80,25 @@ against Team03's `infill_summary.csv` and `standard_infill_summary.csv`):
 - The largest difference is 3.37 pp, in a cell with 89 items (3 items). The five cells that differ by more than 2 pp have 89 or 179 items.
 - Pooled over attributes, the two sets of runs differ by at most 0.96 pp at any duplication level.
 
-The two members therefore reach the same 1B/100B numbers on different back ends. Small differences are
-expected from bfloat16 arithmetic and tie handling (see the BF16 tie-bias analysis above).
+The two sets of 1B/100B runs agree closely on different back ends. bfloat16 arithmetic and tie handling
+(see the BF16 tie-bias analysis above) are a plausible source of the remaining differences; this was not tested.
+
+Generation scoring artifact, checked on the runs here (`results/overlap_team03/generation_prefix_match_rescored.csv`,
+`generation_prefix_match_flips.csv`). The `prefix_match` recorded by the harness under our settings switches to
+e-mail normalisation when a correct answer is followed by generated text containing "@". Applying Team03's
+target-based rule to the 1B/100B runs here changes 284 outcomes from incorrect to correct and none the other way
+(the paper reports 286 on Team03's runs); 272 of them are in the full-prefix task (birthdate 246, university 19,
+birthplace 7). Over all eight models, the recorded `prefix_match` differs from the official per-attribute values
+by more than 5 pp in 14 cells; after rescoring, all 1,008 cells are within 2.25 pp
+(`results/fig8_final/by_field_vs_official.csv`). The `prefix_match` column of `all_by_field_duplicates.csv` holds
+the recorded values and therefore carries this artifact. Its `squad_f1` column also differs from the official
+values for e-mail; the cause was not investigated and that column is not used in any comparison here.
+
+Exposure-adjusted infill effects with intervals, from the runs here
+(`results/overlap_team03/infill_adjusted_effect_bootstrap_1b100b.csv`; same procedure as Team03's
+`paired_bootstrap_infill.py`: 20,000 draws, seed 2026). All 36 point estimates fall inside Team03's 95% intervals
+and all 36 of Team03's fall inside the intervals here; the median absolute difference is 0.35 pp and the largest is
+2.49 pp. At duplication 256 with the name only: UUID +77.6 pp [66.5, 87.8], e-mail +12.9 pp [5.6, 20.9].
 
 ## Where this work appears in the team paper and poster
 
@@ -128,8 +146,9 @@ The per-duplication values hard-coded in Team03's `analyze_nameonly_all_models.p
 | `src/*_stratified.py`, `forecast_full_fig8.py`, `brief_full_fig8.py`, `probe_torch.py` | Pilot analysis, runtime forecasting, progress briefing, device probe |
 | `official_tasks/` | The three upstream YAGO task folders used, byte-identical to upstream (Apache-2.0, `LICENSE-HUBBLE`) |
 | `src/aggregate_by_field.py` | Per-attribute aggregation of the archived raw samples (checks each file against its recorded SHA-256) |
-| `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, per-attribute aggregates for all 56 attribute-task runs (`all_by_field_duplicates.csv`), Recall@k, full paper comparison, verification record |
-| `results/overlap_team03/` | Cell-by-cell cross-check of the 1B/100B infill runs against Team03 |
+| `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, per-attribute aggregates for all 56 attribute-task runs (`all_by_field_duplicates.csv`) and their comparison with the official per-attribute values (`by_field_vs_official.csv`), Recall@k, full paper comparison, verification record |
+| `src/overlap_shared_experiments.py` | Target-based `prefix_match` rescoring and paired-bootstrap adjusted effects on the archived samples |
+| `results/overlap_team03/` | Shared experiments: cell-by-cell cross-check of the 1B/100B infill runs against Team03, rescored generation `prefix_match` and flip counts, bootstrap intervals for the adjusted infill effects |
 | `results/paper_checks/` | Recomputation of the paper's Table 5 from this repository, and Table 1 recomputed from the independent runs here |
 | `results/a100/` | Verified metrics and paper comparison for both A100 rounds (6 + 4 runs), task manifests and launch script of the second round |
 | `results/pilot_20/`, `results/pilot_stratified/` | Pilot runs before the full evaluation: 20-item smoke test; 120-person stratified evaluation (20 per duplication level) with person-bootstrap intervals, figures, and a batch-size 1 vs 32 consistency check |
