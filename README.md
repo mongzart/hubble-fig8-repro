@@ -76,8 +76,8 @@ Cross-check of the shared infill runs, per attribute and duplication level
 against Team03's `infill_summary.csv` and `standard_infill_summary.csv`):
 
 - 89 cells are identical; the median absolute difference is 0.11 pp and the mean is 0.30 pp.
-- The largest difference is 3.37 pp, in a cell with 89 items (3 items). All differences above 2 pp are in 89-item cells.
-- Pooled over attributes, the two sets of runs differ by at most 0.97 pp at any duplication level.
+- The largest difference is 3.37 pp, in a cell with 89 items (3 items). The five cells that differ by more than 2 pp have 89 or 179 items.
+- Pooled over attributes, the two sets of runs differ by at most 0.96 pp at any duplication level.
 
 The two members therefore reach the same 1B/100B numbers on different back ends. Small differences are
 expected from bfloat16 arithmetic and tie handling (see the BF16 tie-bias analysis above).
