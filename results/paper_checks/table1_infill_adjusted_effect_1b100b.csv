@@ -1,0 +1,7 @@
+pii,context,task,perturbed_effect_pp_this_repo,standard_placebo_pp_this_repo,adjusted_effect_pp_this_repo,perturbed_effect_pp_paper_table1,standard_placebo_pp_paper_table1,adjusted_effect_pp_paper_table1,paper_ci95_contains_this_repo
+uuid,full,yago_hubble_full_prefix_no_suffix,99.2,5.16,94.04,99.16,2.79,96.37,True
+uuid,intro,yago_hubble_intro_prefix_no_suffix,86.16,5.2,80.96,86.04,6.44,79.6,True
+uuid,name_only,yago_hubble_name_only_prefix_no_suffix,80.55,2.91,77.64,80.27,5.12,75.15,True
+email,full,yago_hubble_full_prefix_no_suffix,93.72,0.02,93.7,93.56,0.22,93.34,True
+email,intro,yago_hubble_intro_prefix_no_suffix,70.25,-0.9,71.15,70.21,-0.82,71.03,True
+email,name_only,yago_hubble_name_only_prefix_no_suffix,10.97,-1.95,12.92,9.77,-1.87,11.64,True

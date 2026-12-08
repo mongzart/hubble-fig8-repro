@@ -82,6 +82,26 @@ against Team03's `infill_summary.csv` and `standard_infill_summary.csv`):
 The two members therefore reach the same 1B/100B numbers on different back ends. Small differences are
 expected from bfloat16 arithmetic and tie handling (see the BF16 tie-bias analysis above).
 
+## Where this work appears in the team paper and poster
+
+- **Paper, Section 3 ("Reproduction and a scoring artifact").** The statement that one author reproduced
+  HUBBLE Fig. 8 with eight core models, eight tasks, 64 runs and about two million evaluations, with median
+  absolute differences of 0.103 pp (selection) and 0.086 pp (generation), refers to the runs in this repository
+  (`results/fig8_final/paper_comparison.csv`).
+- **Paper, Table 5 (Appendix B, all-PII aggregate reanalysis of the full reproduction).** All 24 values can be
+  recomputed from `results/fig8_final/all_384_duplicate_groups.csv`; the recomputation matches the printed
+  values to rounding (`results/paper_checks/table5_all_pii_adjusted_effect.csv`).
+- **Paper, Table 1 (exposure-adjusted infill effects, 1B/100B).** Table 1 uses Team03's own CUDA runs. The same six
+  effects computed from the independent runs here fall inside the paper's 95% intervals in every row
+  (`results/paper_checks/table1_infill_adjusted_effect_1b100b.csv`). Name-only UUID selection at duplication 256
+  is 84.27% in both sets of runs.
+- **Poster, "Setup & Reproduction".** "8 models x 8 tasks, ~2M evaluations; median |diff| ~ 0.1 pp vs. official".
+- **Paper, Appendix C (author contributions).** The full HUBBLE PII evaluation across the eight core models,
+  used as the baseline and for the aggregate reanalysis.
+
+Not part of the paper or poster: the Fig. 7 (ECtHR) reproduction, the BF16 tie-bias analysis, the prompt-format
+analysis, and the pilot runs. They are documented here as additional work.
+
 ## Relation to Team03
 
 | | Team03 | This repository |
@@ -110,6 +130,7 @@ The per-duplication values hard-coded in Team03's `analyze_nameonly_all_models.p
 | `src/aggregate_by_field.py` | Per-attribute aggregation of the archived raw samples (checks each file against its recorded SHA-256) |
 | `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, per-attribute aggregates for all 56 attribute-task runs (`all_by_field_duplicates.csv`), Recall@k, full paper comparison, verification record |
 | `results/overlap_team03/` | Cell-by-cell cross-check of the 1B/100B infill runs against Team03 |
+| `results/paper_checks/` | Recomputation of the paper's Table 5 from this repository, and Table 1 recomputed from the independent runs here |
 | `results/a100/` | Verified metrics and paper comparison for both A100 rounds (6 + 4 runs), task manifests and launch script of the second round |
 | `results/pilot_20/`, `results/pilot_stratified/` | Pilot runs before the full evaluation: 20-item smoke test; 120-person stratified evaluation (20 per duplication level) with person-bootstrap intervals, figures, and a batch-size 1 vs 32 consistency check |
 | `provenance/` | Run plan with model revisions, frozen dataset record, suite settings |
