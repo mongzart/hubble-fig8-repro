@@ -1,0 +1,24 @@
+{
+  "created_kst": "2026-11-11T15:17:22.773644+09:00",
+  "scope": "Only four unfinished tasks. Previous six A100 tasks and 60 completed tasks excluded.",
+  "remaining_unstarted_tasks": [
+    {
+      "model": "allegrolab/hubble-8b-500b_toks-perturbed-hf",
+      "revision": "7f8979b47ad4bf0281b9b997921f4669a10836ca",
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "samples_expected": 35000,
+      "local_pair_directory": "runs/mps-full-8b-500b"
+    },
+    {
+      "model": "allegrolab/hubble-8b-500b_toks-perturbed-hf",
+      "revision": "7f8979b47ad4bf0281b9b997921f4669a10836ca",
+      "task": "yago_hubble_intro_prefix_gen",
+      "samples_expected": 35000,
+      "local_pair_directory": "runs/mps-full-8b-500b"
+    }
+  ],
+  "held_current_local_task": [],
+  "dtype": "bfloat16",
+  "seed": 2025,
+  "assigned_gpu": 1
+}

@@ -7,7 +7,7 @@ Part: Full Reproduction of HUBBLE Fig. 8 (reproduction track, Seonghyeon Park)
 GitHub Repository:
 https://github.com/mongzart/hubble-fig8-repro
 
-The repository includes the reproduction pipeline for the official HUBBLE Fig. 8 evaluation (run queue, Apple MPS loader, A100 hand-off and import validation, aggregation and plotting), the pinned model, dataset and harness revisions, environment records, and aggregated results for all 64 runs (8 models x 8 YAGO tasks, 2,000,000 sample evaluations) with a cell-by-cell comparison against the published paper values. It also includes write-ups of an independent 1B/100B reproduction on a second node and two follow-up analyses (BF16 tie bias in multiple-choice scoring, prompt-format sensitivity).
+The repository includes the reproduction pipeline for the official HUBBLE Fig. 8 evaluation (run queue, Apple MPS loader, A100 hand-off and import validation, aggregation and plotting), the pinned model, dataset and harness revisions, environment records, and aggregated results for all 64 runs (8 models x 8 YAGO tasks, 2,000,000 sample evaluations) with a cell-by-cell comparison against the published paper values. The 1B/100B official infill runs that both team members performed independently are included, with a cell-by-cell cross-check against the Team03 results. It also includes write-ups of an independent 1B/100B reproduction on a second node and two follow-up analyses (BF16 tie bias in multiple-choice scoring, prompt-format sensitivity).
 
 The priming, likelihood and exposure-adjusted analysis code of the team project is in a separate repository:
 https://github.com/JeongHeeju/Team03

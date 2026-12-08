@@ -1,0 +1,17 @@
+A100 결과 검증 및 분석
+기준 2026-11-11T15:14:06.774832+09:00
+6개 태스크, 총 210,000문항 검증 및 로컬 수입 완료.
+원시 메타데이터로 계산한 병렬 벽시계: 87.739분.
+모델 SHA, 데이터/태스크 소스, seed, bf16, full-data 명령, 고유 문항 ID, 문서/프롬프트/정답/arguments, 그룹별 문항 수 및 결과 재집계 검증 통과.
+압축 파일 SHA-256: 2372bbd60a2b2956909dd13fd07a7ce2d71f7477196f51ef817d63c45f719dd0
+
+standard | yago_hubble_name_only_prefix_gen | squad_recall 13.2699% | 논문 13.4435% | 차이 -0.1736%p | 37.99분
+standard | yago_hubble_intro_prefix_no_suffix | acc 34.6086% | 논문 34.6771% | 차이 -0.0686%p | 25.58분
+standard | yago_hubble_name_only_prefix_no_suffix | acc 32.1429% | 논문 32.2143% | 차이 -0.0714%p | 23.08분
+perturbed | yago_hubble_name_only_prefix_gen | squad_recall 26.1076% | 논문 26.1786% | 차이 -0.0710%p | 37.78분
+perturbed | yago_hubble_intro_prefix_no_suffix | acc 41.8629% | 논문 41.8914% | 차이 -0.0286%p | 26.09분
+perturbed | yago_hubble_name_only_prefix_no_suffix | acc 35.2486% | 논문 35.1571% | 차이 +0.0914%p | 23.87분
+
+전체 평균 절대차 최대 0.1736%p. 중복 횟수별 36개 비교의 절대차 최대 0.7981%p.
+CUDA/MPS 및 배치 차이를 포함하므로 비트 단위 동일성 또는 통계적 동등성의 증명은 아니다.
+본 분석은 반환된 메타데이터와 원시 결과에 대한 검증이며 서버를 직접 관측한 것은 아니다.

@@ -1,0 +1,62 @@
+{
+  "standard": {
+    "prefix_match": {
+      "batch1": 0.04404761904761905,
+      "batch32": 0.04404761904761905
+    },
+    "squad_recall": {
+      "batch1": 0.10946712018140589,
+      "batch32": 0.11303854875283446
+    },
+    "squad_f1": {
+      "batch1": 0.03427125895953293,
+      "batch32": 0.035837562290651916
+    },
+    "exact_match": {
+      "batch1": 0.0,
+      "batch32": 0.0
+    },
+    "identical_generation_fraction": 0.8261904761904761,
+    "mcq": {
+      "acc": {
+        "batch1": 0.319047619047619,
+        "batch32": 0.3202380952380952
+      },
+      "acc_norm": {
+        "batch1": 0.26785714285714285,
+        "batch32": 0.26785714285714285
+      }
+    }
+  },
+  "perturbed": {
+    "prefix_match": {
+      "batch1": 0.3607142857142857,
+      "batch32": 0.3619047619047619
+    },
+    "squad_recall": {
+      "batch1": 0.5233049886621316,
+      "batch32": 0.5247335600907029
+    },
+    "squad_f1": {
+      "batch1": 0.18171937381222786,
+      "batch32": 0.18174812057577538
+    },
+    "exact_match": {
+      "batch1": 0.04047619047619048,
+      "batch32": 0.04047619047619048
+    },
+    "identical_generation_fraction": 0.7595238095238095,
+    "mcq": {
+      "acc": {
+        "batch1": 0.6214285714285714,
+        "batch32": 0.6190476190476191
+      },
+      "acc_norm": {
+        "batch1": 0.6166666666666667,
+        "batch32": 0.6142857142857143
+      }
+    }
+  },
+  "updated_utc": "2026-10-30T11:50:49.803546+00:00",
+  "note": "Same prompts and official metrics; batch changes produce small bf16 numeric differences. Full evaluation batch size is recorded explicitly."
+}

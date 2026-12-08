@@ -10,7 +10,8 @@ This is the companion to the team project repository
 (*Recognized or Recalled? Exposure-Adjusted Evaluation of PII Extraction in HUBBLE*).
 That repository holds the priming, likelihood and exposure-adjusted analyses and states that
 "the separate team-member reproduction implementation is not included". This repository is
-that part. Nothing here duplicates Team03's files.
+that part. No file here duplicates a Team03 file. Some experiments were run by both members
+independently; those are kept here and listed under "Experiments run by both members".
 
 ## What was done
 
@@ -59,6 +60,28 @@ over all 384 (model, task, duplication level) cells:
 The labels RQ1 / RQ2 inside `docs/` are node-local experiment IDs (`RQ1-DUPEFFECT`,
 `RQ2-PROMPTFORM`). They are not the RQ1 / RQ2 of the Team03 project README.
 
+## Experiments run by both members
+
+Both members ran the official HUBBLE evaluation on the 1B/100B model pair independently,
+on different hardware and software. These runs are part of this repository and are not omitted.
+
+| Experiment | Team03 | This repository |
+|---|---|---|
+| Official infill (`full` / `intro` / `name_only`, `no_suffix`), 1B/100B standard and perturbed, 35,000 items each | CUDA (RTX 4090), PyTorch 2.5.1, Transformers 4.46.3 | Apple MPS, PyTorch 2.14.1, Transformers 4.51.3; again on RTX 4060 |
+| Official generation (`full` / `intro` / `name_only`), 1B/100B | Rescored with a target-based `prefix_match` | Official `squad_recall`, `prefix_match`, `exact_match`; target-based `prefix_match` rescoring on the second node (`docs/RESULTS_FOLLOWUPS2.md`) |
+| Exposure-adjusted effect, (P(k) - P(0)) - (S(k) - S(0)) | UUID and email, 20,000 bootstrap draws | All seven attributes, person-cluster bootstrap, McNemar tests, FP32 rescoring (`docs/RESULTS_FOLLOWUPS.md`, called DiD there) |
+
+Cross-check of the shared infill runs, per attribute and duplication level
+(`results/overlap_team03/infill_1b100b_cross_check.csv`, 252 cells: 2 models x 3 tasks x 7 attributes x 6 levels,
+against Team03's `infill_summary.csv` and `standard_infill_summary.csv`):
+
+- 89 cells are identical; the median absolute difference is 0.11 pp and the mean is 0.30 pp.
+- The largest difference is 3.37 pp, in a cell with 89 items (3 items). All differences above 2 pp are in 89-item cells.
+- Pooled over attributes, the two sets of runs differ by at most 0.97 pp at any duplication level.
+
+The two members therefore reach the same 1B/100B numbers on different back ends. Small differences are
+expected from bfloat16 arithmetic and tie handling (see the BF16 tie-bias analysis above).
+
 ## Relation to Team03
 
 | | Team03 | This repository |
@@ -84,8 +107,11 @@ The per-duplication values hard-coded in Team03's `analyze_nameonly_all_models.p
 | `src/finish_full_fig8.py`, `finalize_hubble_data.py` | Final validation, aggregation, paper comparison, figure |
 | `src/*_stratified.py`, `forecast_full_fig8.py`, `brief_full_fig8.py`, `probe_torch.py` | Pilot analysis, runtime forecasting, progress briefing, device probe |
 | `official_tasks/` | The three upstream YAGO task folders used, byte-identical to upstream (Apache-2.0, `LICENSE-HUBBLE`) |
-| `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, Recall@k, full paper comparison, verification record |
-| `results/a100/` | Verified metrics for the last four A100 runs |
+| `src/aggregate_by_field.py` | Per-attribute aggregation of the archived raw samples (checks each file against its recorded SHA-256) |
+| `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, per-attribute aggregates for all 56 attribute-task runs (`all_by_field_duplicates.csv`), Recall@k, full paper comparison, verification record |
+| `results/overlap_team03/` | Cell-by-cell cross-check of the 1B/100B infill runs against Team03 |
+| `results/a100/` | Verified metrics and paper comparison for both A100 rounds (6 + 4 runs), task manifests and launch script of the second round |
+| `results/pilot_20/`, `results/pilot_stratified/` | Pilot runs before the full evaluation: 20-item smoke test; 120-person stratified evaluation (20 per duplication level) with person-bootstrap intervals, figures, and a batch-size 1 vs 32 consistency check |
 | `provenance/` | Run plan with model revisions, frozen dataset record, suite settings |
 | `env/` | `pip freeze` of the two environments (PyTorch 2.14.1 and 2.15.0; Transformers 4.51.3) |
 | `docs/` | Design document and result write-ups of the second node |

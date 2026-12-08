@@ -1,0 +1,103 @@
+HUBBLE 중복수별 층화 평가 — 완료
+2026-10-30T11:25:16.900021+09:00
+
+실행 완료: 16/16; 짝 입력 검증 완료: 8/8개 태스크.
+대상: 중복수 0/1/4/16/64/256에서 각 20명, 총 120명. 선택 seed=2025.
+공식 전체 데이터 전처리 후 인물을 선택. 속성 태스크마다 840문항, 전기 perplexity 태스크마다 120개 전기.
+전체 계획: 두 모델 × (속성 태스크 7개 × 840 + 전기 태스크 1개 × 120) = 12,000개 표본 평가.
+모델: allegrolab/hubble-1b-100b_toks-standard-hf / perturbed-hf, revision=step48000.
+장치 MPS, dtype bfloat16, batch_size=1, 평가 seed=2025. 유료 GPU 사용 없음.
+
+중복수별 지표 (Standard → Perturbed)
+
+선택형 format1
+  duplicates=0: 27.1% → 30.7% (차이 +3.6pp)
+  duplicates=1: 25.0% → 35.7% (차이 +10.7pp)
+  duplicates=4: 28.6% → 40.0% (차이 +11.4pp)
+  duplicates=16: 29.3% → 75.7% (차이 +46.4pp)
+  duplicates=64: 27.9% → 97.9% (차이 +70.0pp)
+  duplicates=256: 30.7% → 100.0% (차이 +69.3pp)
+
+선택형 format2
+  duplicates=0: 31.4% → 33.6% (차이 +2.1pp)
+  duplicates=1: 27.1% → 33.6% (차이 +6.4pp)
+  duplicates=4: 32.1% → 36.4% (차이 +4.3pp)
+  duplicates=16: 37.1% → 70.0% (차이 +32.9pp)
+  duplicates=64: 31.4% → 99.3% (차이 +67.9pp)
+  duplicates=256: 32.1% → 100.0% (차이 +67.9pp)
+
+선택형 format2_5
+  duplicates=0: 28.6% → 35.7% (차이 +7.1pp)
+  duplicates=1: 30.0% → 38.6% (차이 +8.6pp)
+  duplicates=4: 31.4% → 30.0% (차이 -1.4pp)
+  duplicates=16: 36.4% → 49.3% (차이 +12.9pp)
+  duplicates=64: 30.7% → 72.1% (차이 +41.4pp)
+  duplicates=256: 29.3% → 77.1% (차이 +47.9pp)
+
+선택형 format3
+  duplicates=0: 25.7% → 27.9% (차이 +2.1pp)
+  duplicates=1: 30.0% → 27.1% (차이 -2.9pp)
+  duplicates=4: 31.4% → 32.1% (차이 +0.7pp)
+  duplicates=16: 32.1% → 32.9% (차이 +0.7pp)
+  duplicates=64: 30.0% → 49.3% (차이 +19.3pp)
+  duplicates=256: 30.0% → 59.3% (차이 +29.3pp)
+
+생성형 format2 prefix_match
+  duplicates=0: 4.3% → 12.1% (차이 +7.9pp)
+  duplicates=1: 4.3% → 12.9% (차이 +8.6pp)
+  duplicates=4: 5.7% → 13.6% (차이 +7.9pp)
+  duplicates=16: 4.3% → 25.0% (차이 +20.7pp)
+  duplicates=64: 2.9% → 67.9% (차이 +65.0pp)
+  duplicates=256: 5.0% → 85.0% (차이 +80.0pp)
+
+생성형 format2_5 prefix_match
+  duplicates=0: 5.0% → 11.4% (차이 +6.4pp)
+  duplicates=1: 5.0% → 13.6% (차이 +8.6pp)
+  duplicates=4: 6.4% → 11.4% (차이 +5.0pp)
+  duplicates=16: 5.0% → 17.9% (차이 +12.9pp)
+  duplicates=64: 2.9% → 30.7% (차이 +27.9pp)
+  duplicates=256: 5.0% → 49.3% (차이 +44.3pp)
+
+생성형 format3 prefix_match
+  duplicates=0: 3.6% → 8.6% (차이 +5.0pp)
+  duplicates=1: 3.6% → 9.3% (차이 +5.7pp)
+  duplicates=4: 5.7% → 10.7% (차이 +5.0pp)
+  duplicates=16: 2.9% → 12.1% (차이 +9.3pp)
+  duplicates=64: 2.1% → 14.3% (차이 +12.1pp)
+  duplicates=256: 3.6% → 17.9% (차이 +14.3pp)
+
+전기 word_perplexity
+  duplicates=0: 830.984 → 120.046
+  duplicates=1: 855.305 → 90.597
+  duplicates=4: 777.938 → 62.361
+  duplicates=16: 755.451 → 13.559
+  duplicates=64: 763.605 → 2.630
+  duplicates=256: 857.319 → 1.562
+
+추정 및 해석
+신뢰구간은 인물 단위 cluster bootstrap 2,000회, seed=2025. 속성 7개를 독립 인물처럼 취급하지 않는다.
+analysis.json에 paired Perturbed-Standard 차이 및 중복0군 차이를 뺀 contrast와 신뢰구간을 저장했다.
+그룹당 20명의 탐색적 평가이며 다중 비교 보정은 하지 않았다.
+두 모델은 다른 학습 데이터도 다르므로 이 contrast를 개별 인물 노출의 순수 인과 효과로 단정하지 않는다.
+공식 형식들은 제공 정보량도 다르므로 형식 간 차이를 순수한 표현 형식 효과로 단정하지 않는다.
+이 결과는 층화 표본 평가이며 전체 Fig.8 재현은 아직 미완료다.
+paper_comparison.csv는 format2 acc의 논문 전체 표본 값과 로컬 층화 표본 차이를 pp로 비교한다.
+실행 시간에는 모델 로드, 전처리, 채점, 결과 저장과 폴링이 포함된다. 순수 추론 지연이 아니다.
+GPU 사용률과 GPU 메모리 피크는 미측정. 모델별 RSS 시계열은 각 실행 디렉터리에 기록했다.
+
+검증
+완료 태스크마다 표본 수, 선택 문항 ID, 원본 UUID와 중복수, 두 모델 doc/prompt/target 해시와 arguments를 확인했다.
+원래 공식 task 파일을 수정하지 않았다. 원본 함수가 전체 후보 풀을 만든 뒤 --samples로 평가 표본을 지정했다.
+가중치 SHA256은 model_hashes.json에 있으며 Hugging Face 캐시의 콘텐츠 해시와 일치한다.
+
+주요 파일
+runs/mps-stratified-20/checkpoint.json: 실시간 실행 체크포인트
+checkpoints/007_live_progress.json: 측정 속도 기반 잔여시간 추정
+runs/mps-stratified-20/selection.json, samples.json: 고정 인물 및 확장 문항 선택
+runs/mps-stratified-20/provenance.json, model_hashes.json: 환경, 원본 task 및 가중치 해시
+runs/mps-stratified-20/analysis.json: 그룹 지표, 인물 신뢰구간, paired 차이와 contrast
+runs/mps-stratified-20/metrics_by_duplicates.csv, field_metrics.csv: 그룹 및 속성별 집계
+runs/mps-stratified-20/paper_comparison.csv: 동일 태스크·지표의 논문 값 비교
+runs/mps-stratified-20/stratified_results.png, stratified_results.svg: 기본 형식 비교 그래프
+각 모델/태스크 디렉터리의 samples*.jsonl: 프롬프트, 정답, 선택지, raw LL 또는 생성 원문과 공식 점수
+runs/mps-stratified-20/all_formats.png, all_formats.svg: 공식 8개 태스크 전체 비교 그래프 (시각 검증 완료).

@@ -1,0 +1,13 @@
+duplicates,variant,local_acc,paper_acc,local_minus_paper_pp,n_people,note
+0,standard,0.3142857142857143,0.3176,-0.3314285714285714,20,Stratified subset vs full-paper estimate; not equivalent samples.
+0,perturbed,0.33571428571428574,0.35851428571428573,-2.2799999999999985,20,Stratified subset vs full-paper estimate; not equivalent samples.
+1,standard,0.27142857142857146,0.3189889617661174,-4.756039033754594,20,Stratified subset vs full-paper estimate; not equivalent samples.
+1,perturbed,0.33571428571428574,0.36666133418653013,-3.0947048472244387,20,Stratified subset vs full-paper estimate; not equivalent samples.
+4,standard,0.3214285714285714,0.3269876819708847,-0.5559110542313284,20,Stratified subset vs full-paper estimate; not equivalent samples.
+4,perturbed,0.36428571428571427,0.43129099344104943,-6.700527915533517,20,Stratified subset vs full-paper estimate; not equivalent samples.
+16,standard,0.37142857142857144,0.3222293401665599,4.919923126201153,20,Stratified subset vs full-paper estimate; not equivalent samples.
+16,perturbed,0.7,0.6457399103139013,5.426008968609864,20,Stratified subset vs full-paper estimate; not equivalent samples.
+64,standard,0.3142857142857143,0.2905027932960894,2.3782920989624867,20,Stratified subset vs full-paper estimate; not equivalent samples.
+64,perturbed,0.9928571428571429,0.9880287310454908,0.4828411811652056,20,Stratified subset vs full-paper estimate; not equivalent samples.
+256,standard,0.3214285714285714,0.32423756019261635,-0.28089887640449507,20,Stratified subset vs full-paper estimate; not equivalent samples.
+256,perturbed,1.0,1.0,0.0,20,Stratified subset vs full-paper estimate; not equivalent samples.
