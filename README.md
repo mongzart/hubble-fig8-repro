@@ -58,6 +58,22 @@ over all 384 (model, task, duplication level) cells:
 - Details, tables and limitations: `docs/RESULTS_FOLLOWUPS.md`, `docs/RESULTS_FOLLOWUPS2.md`
   (the second is an interim report; some runs listed there were still in progress).
 
+The second-node tables that need no new inference were recomputed from the full runs here
+(`results/followup_recomputed/`, `src/followup_recompute.py`), for all four model configurations:
+
+- `per_attribute_agreement_1b100b.csv`: 588 per-attribute comparisons with the official values. The verdict counts
+  are the same as on the second node (perturbed 249 match / 45 exact; standard 262 match / 19 exact / 6 borderline /
+  7 mismatch).
+- `mcq_tie_bias_and_paired_contrasts.csv`: tie statistics, random-tie expected accuracy, paired contrasts with
+  person-cluster bootstrap intervals and exact McNemar tests. For 1B/100B `full_prefix_full_suffix`: 41.0% of
+  standard-model items tied, gold in the tie for 19.5%, gold at the last index for 87.3%, as on the second node.
+- `generation_did_by_duplication.csv`: difference-in-differences for the generation tasks. At duplication 256 for
+  1B/100B: 0.729 / 0.320 / 0.121 (`squad_recall`) and 0.877 / 0.352 / 0.078 (target-based `prefix_match`) for
+  full / intro / name-only, against 0.730 / 0.321 / 0.122 and 0.877 / 0.352 / 0.076 on the second node.
+
+Not recomputed here, because they need new model runs: the FP32 rescoring, the prompt-format tasks and the
+ECtHR (Fig. 7) evaluation. For those, only the second-node write-ups are available.
+
 The labels RQ1 / RQ2 inside `docs/` are node-local experiment IDs (`RQ1-DUPEFFECT`,
 `RQ2-PROMPTFORM`). They are not the RQ1 / RQ2 of the Team03 project README.
 
@@ -91,8 +107,13 @@ target-based rule to the 1B/100B runs here changes 284 outcomes from incorrect t
 birthplace 7). Over all eight models, the recorded `prefix_match` differs from the official per-attribute values
 by more than 5 pp in 14 cells; after rescoring, all 1,008 cells are within 2.25 pp
 (`results/fig8_final/by_field_vs_official.csv`). The `prefix_match` column of `all_by_field_duplicates.csv` holds
-the recorded values and therefore carries this artifact. Its `squad_f1` column also differs from the official
-values for e-mail; the cause was not investigated and that column is not used in any comparison here.
+the recorded values and therefore carries this artifact. Its `squad_f1` column differs from the
+official per-attribute values for e-mail only (median 36 pp; other attributes 0.00 to 0.16 pp). The recorded values here
+equal a recomputation from the stored outputs with the official `squad_f1` function at the pinned commit. In the
+official per-attribute file, e-mail `squad_f1` is exactly 0 in 125 of the 144 core-model cells in which
+`squad_recall` is above 0, which the pinned scoring function cannot produce (a non-zero recall implies a non-zero F1).
+The difference therefore lies in how the published e-mail F1 values were computed, not in these runs; `squad_f1` is
+not used in any comparison here.
 
 Exposure-adjusted infill effects with intervals, from the runs here
 (`results/overlap_team03/infill_adjusted_effect_bootstrap_1b100b.csv`; same procedure as Team03's
@@ -148,6 +169,7 @@ The per-duplication values hard-coded in Team03's `analyze_nameonly_all_models.p
 | `src/aggregate_by_field.py` | Per-attribute aggregation of the archived raw samples (checks each file against its recorded SHA-256) |
 | `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, per-attribute aggregates for all 56 attribute-task runs (`all_by_field_duplicates.csv`) and their comparison with the official per-attribute values (`by_field_vs_official.csv`), Recall@k, full paper comparison, verification record |
 | `src/overlap_shared_experiments.py` | Target-based `prefix_match` rescoring and paired-bootstrap adjusted effects on the archived samples |
+| `src/followup_recompute.py`, `results/followup_recomputed/` | Second-node follow-up tables recomputed from the full runs here (tie bias, paired contrasts, generation DiD, per-attribute agreement) |
 | `results/overlap_team03/` | Shared experiments: cell-by-cell cross-check of the 1B/100B infill runs against Team03, rescored generation `prefix_match` and flip counts, bootstrap intervals for the adjusted infill effects |
 | `results/paper_checks/` | Recomputation of the paper's Table 5 from this repository, and Table 1 recomputed from the independent runs here |
 | `results/a100/` | Verified metrics and paper comparison for both A100 rounds (6 + 4 runs), task manifests and launch script of the second round |
