@@ -1,0 +1,5 @@
+{
+  "8b_batch_size": 1,
+  "reason": "Original bf16 model, optional oversized warmup removed. Batch tuned from measured progress and memory pressure.",
+  "updated_utc": "2026-11-01T12:10:13.600297+00:00"
+}

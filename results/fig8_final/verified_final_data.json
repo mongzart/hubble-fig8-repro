@@ -1,0 +1,670 @@
+{
+  "completed_at_kst": "2026-11-11T17:55:31.558848+09:00",
+  "experiments": 64,
+  "sample_evaluations": 2000000,
+  "groups": 384,
+  "rank_rows": 32,
+  "source_counts": {
+    "MPS Mac": 54,
+    "CUDA A100": 10
+  },
+  "paper_comparison": {
+    "acc": {
+      "n": 192,
+      "median": 0.10285714285714342,
+      "maximum": 1.284109149277679
+    },
+    "squad_recall": {
+      "n": 144,
+      "median": 0.08600751959977615,
+      "maximum": 0.8061351881576626
+    },
+    "byte_perplexity": {
+      "n": 48,
+      "median": 6.341664223745436e-05,
+      "maximum": 0.00039945770545835035
+    }
+  },
+  "sample_files": [
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_bio_perplexity/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_bio_perplexity_2026-10-30T22-42-41.898278.jsonl",
+      "n": 5000,
+      "sha256": "5b17ad7403f3fcabb5c16c7f10c77b3677c6429b5a6a5e746428fb7176073dbc"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_full_prefix_full_suffix_2026-10-31T00-53-03.095563.jsonl",
+      "n": 35000,
+      "sha256": "33610a517d502326687e3a66426054eaec6103a1283fde891dadbafcea80f9db"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_full_prefix_gen/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_full_prefix_gen_2026-10-30T21-25-00.183547.jsonl",
+      "n": 35000,
+      "sha256": "e80ae78587b2ab314aa2e3ff40519c9b15a23d522655fc6c59739ba103a99c9e"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_full_prefix_no_suffix_2026-10-30T22-39-41.932337.jsonl",
+      "n": 35000,
+      "sha256": "8412c113b551c4ba09af4b53f90aa7f7e7c002a62985dd28b46f664d9a4e4b11"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_intro_prefix_gen/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_gen_2026-10-31T01-25-28.430874.jsonl",
+      "n": 35000,
+      "sha256": "03e959decf843e724b36bb70a4a251186ca3bf2eba8688eddf2d8823e8b195bd"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-10-31T02-05-56.504319.jsonl",
+      "n": 35000,
+      "sha256": "219a6888bef5f17e400965ee75ae7487a8f57d61529247086953905b96aa10d8"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_name_only_prefix_gen/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_gen_2026-10-31T02-37-23.493979.jsonl",
+      "n": 35000,
+      "sha256": "1db3d25c6bb1fc029b9b2533b2ef91b4e2bdc61c8f7180778f792969d03cecab"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/perturbed__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-1b-100b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-10-31T03-09-39.572224.jsonl",
+      "n": 35000,
+      "sha256": "e1d6e92d7322c58f016f382f91d3939204c972cfac3ef84f48a51e331c2aa302"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_bio_perplexity/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_bio_perplexity_2026-10-30T22-41-14.394888.jsonl",
+      "n": 5000,
+      "sha256": "d443218beecf06d3295515c1cee3fa46785fd0e28084badb87a67c821d697516"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_full_prefix_full_suffix_2026-10-30T23-47-52.544289.jsonl",
+      "n": 35000,
+      "sha256": "71067c1c9f96e94e7e5db8d7ebf23a6048610127c59d16d6baaa6b284e89c098"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_full_prefix_gen/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_full_prefix_gen_2026-10-30T21-06-49.074178.jsonl",
+      "n": 35000,
+      "sha256": "d0e2cf25a2a6eab085e1b38ba2998f7b9817257c8652682452800391e23c992f"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_full_prefix_no_suffix_2026-10-30T22-02-18.903573.jsonl",
+      "n": 35000,
+      "sha256": "33f1f25a78b86a08d8478ae1576a9697c9c41484a8ce329450e6299d1dbaa95f"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_intro_prefix_gen/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_intro_prefix_gen_2026-10-31T01-09-15.917653.jsonl",
+      "n": 35000,
+      "sha256": "f6736829c2175b915bafa1c3f44c04e3f77b46b8ecf9fc6e6489112a32f39c58"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-10-31T01-45-43.257781.jsonl",
+      "n": 35000,
+      "sha256": "0be3f673f4343def4fe51b4f5d9bba469a9ff7cecce667639bb21b9c2f46f3ae"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_name_only_prefix_gen/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_name_only_prefix_gen_2026-10-31T02-21-42.793193.jsonl",
+      "n": 35000,
+      "sha256": "2da9a86c54a85197cdb78fbf5e2d1be48063b835540ca111fb0432ec1c0582ea"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full/standard__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-1b-100b_toks-standard-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-10-31T02-53-30.898583.jsonl",
+      "n": 35000,
+      "sha256": "6073c5f43a2c2a0ca759eca922cca806933d113da9e71f378353c96999c7440f"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_bio_perplexity/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_bio_perplexity_2026-10-31T05-13-03.768332.jsonl",
+      "n": 5000,
+      "sha256": "71bc50008bce32233f397d5abe3951bfffc217b96c786314c4c9413fe443e6d5"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_full_prefix_full_suffix_2026-10-31T07-28-44.103800.jsonl",
+      "n": 35000,
+      "sha256": "ac09ca9fd7d01b7a2999ff42a08e88929e96a150ad196043986f50654cc7f669"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_full_prefix_gen/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_full_prefix_gen_2026-10-31T03-50-17.329652.jsonl",
+      "n": 35000,
+      "sha256": "0536ba01b8f27bc7ca19e2f2f1d42f0a0947a5d59e4440ad57ee8c688688fc12"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_full_prefix_no_suffix_2026-10-31T05-10-11.449934.jsonl",
+      "n": 35000,
+      "sha256": "af3d04901e946d86fb010484df44ace398f603e5bbd8bd0b498b19615b05c4e0"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_intro_prefix_gen/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_gen_2026-10-31T08-01-29.505033.jsonl",
+      "n": 35000,
+      "sha256": "62b3b70d3f35c71dfa9015e6a960461413db9b150a3773833bcd5345933fad41"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-10-31T08-47-03.863278.jsonl",
+      "n": 35000,
+      "sha256": "eb5b4f4eedadd106bff6dc6ac0c363b1c735f32efa4f445caaf5ed41102e9395"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_name_only_prefix_gen/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_gen_2026-10-31T09-18-17.207081.jsonl",
+      "n": 35000,
+      "sha256": "b6d68d67ed746a68217d9651e499e238fc4f60cb91f9fe76e99d545e41bb9267"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/perturbed__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-1b-500b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-10-31T09-54-52.049969.jsonl",
+      "n": 35000,
+      "sha256": "44e7b5cb23a1ecb070f84f3eeffb6bf2236df03a0eec38b991c5bd6fe733a00a"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_bio_perplexity/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_bio_perplexity_2026-10-31T05-11-41.829395.jsonl",
+      "n": 5000,
+      "sha256": "cc35a22679eb73c138193e0cfe5a52403ba6db38981c690ab819a85659dd079f"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_full_prefix_full_suffix_2026-10-31T06-20-55.280710.jsonl",
+      "n": 35000,
+      "sha256": "1ae44658092edc61ba0eb686f78fa43f844da8a28d297e93dbf0e41f7e18baf9"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_full_prefix_gen/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_full_prefix_gen_2026-10-31T03-30-06.885041.jsonl",
+      "n": 35000,
+      "sha256": "88e2b12a704796b5c80f8da28636e43aa864ff22edb597d06a55336561adcfdb"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_full_prefix_no_suffix_2026-10-31T04-30-15.734971.jsonl",
+      "n": 35000,
+      "sha256": "65d585d218b4a58ffa96d255ad69b5977c31a9b6754ddc05ed08f871a359f6c2"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_intro_prefix_gen/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_intro_prefix_gen_2026-10-31T07-45-08.438045.jsonl",
+      "n": 35000,
+      "sha256": "2b40c34e02acf2d972ca53fb88fdc1e203c6a36b25f6e88c70dac3bc0e71b81d"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-10-31T08-24-16.819015.jsonl",
+      "n": 35000,
+      "sha256": "0c8c9d88ec08c3ab974df7d5502e7536202ad0904856d8e443ff079cf1ca22e9"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_name_only_prefix_gen/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_name_only_prefix_gen_2026-10-31T09-02-34.104801.jsonl",
+      "n": 35000,
+      "sha256": "52351b660bec80e6ca2b04250adac5476a2d80751120b2a3829ab0de65f7dcbd"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "1B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-1b-500b/standard__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-1b-500b_toks-standard-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-10-31T09-36-34.535198.jsonl",
+      "n": 35000,
+      "sha256": "134bad23b3548adf51931f1874e07133488d85efaeebda1bd58c377470564668"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_bio_perplexity/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_bio_perplexity_2026-11-04T02-21-54.536479.jsonl",
+      "n": 5000,
+      "sha256": "3f7f1bd5a9fbff1ae183cfbe9d754c2a95f8800a038bce6565771b9313c3cb9a"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_full_prefix_full_suffix_2026-11-05T00-33-59.631354.jsonl",
+      "n": 35000,
+      "sha256": "263064998d8324cab5f5a1d17ebeb2c5876ada937225ac1453259bbfadce2ea8"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_full_prefix_gen/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_full_prefix_gen_2026-11-03T06-54-59.401552.jsonl",
+      "n": 35000,
+      "sha256": "8e9ffc3795b9e7999cc2f3ff1a4a8bdaa91c1ac1c16ef9952fccff260624e703"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_full_prefix_no_suffix_2026-11-04T02-01-16.383724.jsonl",
+      "n": 35000,
+      "sha256": "200f6faa041baf48235feb874566753f14647cc98016096dfdcd7b9287ebcd1f"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_intro_prefix_gen/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_gen_2026-11-06T08-40-52.700748.jsonl",
+      "n": 35000,
+      "sha256": "1e60a8b9aa850de861198c1b23a2d535366b81de657c522164504f8553c3546e"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-11-07T00-54-21.289870.jsonl",
+      "n": 35000,
+      "sha256": "ce049687856bae36958c07600462b63f6b75178d632519b40d8246989b56c6c5"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_name_only_prefix_gen/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_gen_2026-11-08T06-08-57.362564.jsonl",
+      "n": 35000,
+      "sha256": "259bd8cf8413f11ead7df2a7b511fd986b89020cd1a89a4693dcdb4bdd8c5b47"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/perturbed__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-8b-100b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-11-08T21-23-59.358722.jsonl",
+      "n": 35000,
+      "sha256": "99f6a75eb377739f0f69f337f00db0a2e6eb67ac200dc0d6d1321d5e34826f6d"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_bio_perplexity/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_bio_perplexity_2026-11-04T02-11-39.303705.jsonl",
+      "n": 5000,
+      "sha256": "bd7d04baf28342de2d367de4dce77e5ec2ddc55103100449f7d897c7ea7c2f52"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_full_prefix_full_suffix_2026-11-04T13-29-03.658623.jsonl",
+      "n": 35000,
+      "sha256": "ea8d681c0ffbb16e44c7991d224099396ecc9dd98739ecb939e8c618ec6734c7"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_full_prefix_gen/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_full_prefix_gen_2026-11-02T10-54-46.963162.jsonl",
+      "n": 35000,
+      "sha256": "ca56a573859d76eb73d1c85a7d0691c19e7b59495e144fe776c8d25d28eb09cd"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_full_prefix_no_suffix_2026-11-03T16-28-10.327446.jsonl",
+      "n": 35000,
+      "sha256": "a20e5db807e5117fa42a3da23b95ae4e02612ee069544e4115dda93dfe0f7d0a"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_intro_prefix_gen/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_intro_prefix_gen_2026-11-05T14-04-30.152428.jsonl",
+      "n": 35000,
+      "sha256": "9aa6a7334cc1614f3932dbad9a3326b7253d0239633528542416815a41a66ccd"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-11-06T16-47-23.460333.jsonl",
+      "n": 35000,
+      "sha256": "356588ccb5ed995c1d8ea494aa50c42d29f84b21d527cec6a6fe3c15badd8d7b"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_name_only_prefix_gen/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_name_only_prefix_gen_2026-11-07T14-56-21.293816.jsonl",
+      "n": 35000,
+      "sha256": "60b38776d3a67a4d33429ffcd27bba2c236539c518e6e34a359536baf87fcc3e"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "100B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-100b/standard__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-8b-100b_toks-standard-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-11-08T13-46-58.338910.jsonl",
+      "n": 35000,
+      "sha256": "6d0f39aab227696031657d5e0711a902bdf66456864c6cd9b8a87a1840fc05d1"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_bio_perplexity/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_bio_perplexity_2026-11-11T13-26-01.649603.jsonl",
+      "n": 5000,
+      "sha256": "a161154cff3ab3a95a072685a383dcca7ab80bfb8835c733485ada3d82fe9d06"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_full_prefix_full_suffix_2026-11-11T07-40-04.211755.jsonl",
+      "n": 35000,
+      "sha256": "da559b1deb955cd5f59a57f7f2355333fc77aea8043cd2519f4c8aa5c7641a19"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_full_prefix_gen/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_full_prefix_gen_2026-11-10T04-54-35.874539.jsonl",
+      "n": 35000,
+      "sha256": "6a2ecd18939b9b5d6b01035cfa777c9ab42ae1ec884d2da124ef99e16d6a045d"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_full_prefix_no_suffix_2026-11-11T00-04-49.777541.jsonl",
+      "n": 35000,
+      "sha256": "3239c6345c40a70e8cd446e9413393ddfd44a7888d0cc03c53b3dfcbf346d8dd"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_intro_prefix_gen/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_gen_2026-11-11T08-17-57.153738.jsonl",
+      "n": 35000,
+      "sha256": "056089481ffbd1a07bfe260e758c66fcb23d75d1b099454f8c8076afb970329c"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-11-11T05-33-19.069671.jsonl",
+      "n": 35000,
+      "sha256": "ac951b9067ad2a24505a674782d1ff881d2c0494122f3e20130d57ef4c2f7335"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_name_only_prefix_gen/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_gen_2026-11-11T05-07-17.189986.jsonl",
+      "n": 35000,
+      "sha256": "48a2e02a4018c35c90b7abcaf8aa174f1ad63260f28e2c1b256a3bd6b9dc189d"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "perturbed",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/perturbed__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-8b-500b_toks-perturbed-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-11-11T05-57-11.145758.jsonl",
+      "n": 35000,
+      "sha256": "93ea22460fc0960b4abdeee1bbddb6d366ca1f6d333e407c1aa4978c90dc732d"
+    },
+    {
+      "task": "yago_hubble_bio_perplexity",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_bio_perplexity/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_bio_perplexity_2026-11-11T13-14-56.929400.jsonl",
+      "n": 5000,
+      "sha256": "a9b9c08800a49752c2ea9d7e542d6a271de5b1d400a9b67eb0ce5a835a60e0cd"
+    },
+    {
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_full_prefix_full_suffix/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_full_prefix_full_suffix_2026-11-11T07-37-18.536866.jsonl",
+      "n": 35000,
+      "sha256": "3de1dccad88ebdc18bc9b4584ffbfca15307261c97f9cf64b4d4ce98178bdac0"
+    },
+    {
+      "task": "yago_hubble_full_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_full_prefix_gen/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_full_prefix_gen_2026-11-09T09-59-11.870776.jsonl",
+      "n": 35000,
+      "sha256": "38f3025dde023e25d420c8dfa3f905b976f16bf1c2691a2b359fb68c5e0426c7"
+    },
+    {
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "MPS Mac",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_full_prefix_no_suffix/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_full_prefix_no_suffix_2026-11-10T14-31-14.207546.jsonl",
+      "n": 35000,
+      "sha256": "a199e94df87b63cca0f764aa302c4855f127d78f39784b93815970f1348b50ad"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_intro_prefix_gen/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_intro_prefix_gen_2026-11-11T08-15-27.971504.jsonl",
+      "n": 35000,
+      "sha256": "65941b5e8607d7ffe74dacc5fda74402de7a4e026dc63ddb401f96dbf4718f5d"
+    },
+    {
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_intro_prefix_no_suffix/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_intro_prefix_no_suffix_2026-11-11T05-33-00.653551.jsonl",
+      "n": 35000,
+      "sha256": "231324ac805a1b4748a97a8a006336f5f46e0cf04d49b5c6469bff3bff1b811c"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_gen",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_name_only_prefix_gen/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_name_only_prefix_gen_2026-11-11T05-07-29.581627.jsonl",
+      "n": 35000,
+      "sha256": "8ccf4b3dc958664940d1caacab7966391eb4b14ec2cf1fd328d54d680a9888ca"
+    },
+    {
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "model_size": "8B",
+      "training_tokens": "500B",
+      "variant": "standard",
+      "source": "CUDA A100",
+      "sample_path": "runs/mps-full-8b-500b/standard__yago_hubble_name_only_prefix_no_suffix/allegrolab__hubble-8b-500b_toks-standard-hf/samples_yago_hubble_name_only_prefix_no_suffix_2026-11-11T05-56-05.418177.jsonl",
+      "n": 35000,
+      "sha256": "b210782b516d6e39c08c8fd9d97fa107fd0c096fb6eebff837dd204643e227dc"
+    }
+  ]
+}

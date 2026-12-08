@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv*/
+.hf/
+runs/
+checkpoints/
+*.jsonl
+*.safetensors
+.env
+.env.*

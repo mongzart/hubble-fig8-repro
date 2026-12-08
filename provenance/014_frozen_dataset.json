@@ -1,0 +1,10 @@
+{
+  "utc": "2026-10-30T12:04:12.199217+00:00",
+  "dataset": "allegrolab/biographies_yago",
+  "revision": "ead6922f114afe3a3dff468bb303f330a63e09a2",
+  "offline_cache_alias": ".hf/datasets/allegrolab___biographies_yago/default-cc276a97cbf2664c",
+  "source_cache": ".hf/datasets/allegrolab___biographies_yago/default-56fa2fdd0ad7ac0f",
+  "reason": "Datasets offline config hash uses the requested file path instead of its resolved Hub URL. Alias points to the original immutable cached data.",
+  "raw_arrow_sha256": "d8c0eca7510249561857485828a6126076e9daad6efb798cf4d07305d89f67db",
+  "all_5000_rows_identical": true
+}

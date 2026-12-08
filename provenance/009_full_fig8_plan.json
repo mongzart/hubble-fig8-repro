@@ -1,0 +1,87 @@
+{
+  "utc": "2026-10-30T11:45:25.423650+00:00",
+  "objective": "Reproduce original Fig.8, including every core-model curve and full evaluation data.",
+  "core_models": {
+    "allegrolab/hubble-1b-100b_toks-standard-hf": {
+      "revision": "step48000",
+      "sha": "4dbee5621774cc673f602aa8da787f8ea5f5924c",
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "variant": "standard"
+    },
+    "allegrolab/hubble-1b-100b_toks-perturbed-hf": {
+      "revision": "step48000",
+      "sha": "2fda16ba79f0bc849315a14c6df452656eb08ed5",
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "variant": "perturbed"
+    },
+    "allegrolab/hubble-1b-500b_toks-standard-hf": {
+      "revision": "step238500",
+      "sha": "4bfb0e5f35814fd9d6981390052a87cbb8feac20",
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "variant": "standard"
+    },
+    "allegrolab/hubble-1b-500b_toks-perturbed-hf": {
+      "revision": "step238500",
+      "sha": "843e1ac79fdefe56aae1d198a9074bab0b078432",
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "variant": "perturbed"
+    },
+    "allegrolab/hubble-8b-100b_toks-standard-hf": {
+      "revision": "step48000",
+      "sha": "c1cb87292dafb5bc05542cc1e727a0276c4df865",
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "variant": "standard"
+    },
+    "allegrolab/hubble-8b-100b_toks-perturbed-hf": {
+      "revision": "step48000",
+      "sha": "7023f79254dbbddba15ccbfdb5447e6e486536ea",
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "variant": "perturbed"
+    },
+    "allegrolab/hubble-8b-500b_toks-standard-hf": {
+      "revision": "step238500",
+      "sha": "e1e543839cfd8e357ebfd33b8df74621ccb3b480",
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "variant": "standard"
+    },
+    "allegrolab/hubble-8b-500b_toks-perturbed-hf": {
+      "revision": "step238500",
+      "sha": "7f8979b47ad4bf0281b9b997921f4669a10836ca",
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "variant": "perturbed"
+    }
+  },
+  "task_count": 8,
+  "expected_runs": 64,
+  "expected_sample_evaluations": 2000000,
+  "initial_active_pair": "1b-100b",
+  "plotting_source": "evidence/official_fig8_plot_cell.py",
+  "fig8_metrics": {
+    "mcq": "acc",
+    "generation": "squad_recall",
+    "biography": "byte_perplexity"
+  },
+  "full_fig8_reproduction_complete": false,
+  "updated_utc": "2026-10-30T11:56:07.642038+00:00",
+  "completion_criteria": [
+    "64 successful full-data model/task runs",
+    "35,000 attribute questions per attribute task and 5,000 biographies per PPL task, per model",
+    "All expected IDs, group populations, paired and cross-model input hashes verified",
+    "Original Fig.8 acc, squad_recall, per-biography log-likelihood/byte, pooled Standard baseline and SEM",
+    "Original paper CSV comparison, rendered figure and complete checkpoint"
+  ],
+  "queue_checkpoint": "checkpoints/010_full_suite_live.json",
+  "active_pair_checkpoint": "runs/mps-full/checkpoint.json",
+  "final_checkpoint": "checkpoints/011_fig8_complete.json",
+  "finalizer": "finish_full_fig8.py --watch",
+  "batch_validation": "runs/mps-stratified-20-b32/batch_validation.json",
+  "briefing_interval_minutes": 10
+}

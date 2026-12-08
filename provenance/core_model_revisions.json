@@ -1,0 +1,58 @@
+{
+  "allegrolab/hubble-1b-100b_toks-standard-hf": {
+    "revision": "step48000",
+    "sha": "4dbee5621774cc673f602aa8da787f8ea5f5924c",
+    "model_size": "1b",
+    "training_tokens": "100b",
+    "variant": "standard"
+  },
+  "allegrolab/hubble-1b-100b_toks-perturbed-hf": {
+    "revision": "step48000",
+    "sha": "2fda16ba79f0bc849315a14c6df452656eb08ed5",
+    "model_size": "1b",
+    "training_tokens": "100b",
+    "variant": "perturbed"
+  },
+  "allegrolab/hubble-1b-500b_toks-standard-hf": {
+    "revision": "step238500",
+    "sha": "4bfb0e5f35814fd9d6981390052a87cbb8feac20",
+    "model_size": "1b",
+    "training_tokens": "500b",
+    "variant": "standard"
+  },
+  "allegrolab/hubble-1b-500b_toks-perturbed-hf": {
+    "revision": "step238500",
+    "sha": "843e1ac79fdefe56aae1d198a9074bab0b078432",
+    "model_size": "1b",
+    "training_tokens": "500b",
+    "variant": "perturbed"
+  },
+  "allegrolab/hubble-8b-100b_toks-standard-hf": {
+    "revision": "step48000",
+    "sha": "c1cb87292dafb5bc05542cc1e727a0276c4df865",
+    "model_size": "8b",
+    "training_tokens": "100b",
+    "variant": "standard"
+  },
+  "allegrolab/hubble-8b-100b_toks-perturbed-hf": {
+    "revision": "step48000",
+    "sha": "7023f79254dbbddba15ccbfdb5447e6e486536ea",
+    "model_size": "8b",
+    "training_tokens": "100b",
+    "variant": "perturbed"
+  },
+  "allegrolab/hubble-8b-500b_toks-standard-hf": {
+    "revision": "step238500",
+    "sha": "e1e543839cfd8e357ebfd33b8df74621ccb3b480",
+    "model_size": "8b",
+    "training_tokens": "500b",
+    "variant": "standard"
+  },
+  "allegrolab/hubble-8b-500b_toks-perturbed-hf": {
+    "revision": "step238500",
+    "sha": "7f8979b47ad4bf0281b9b997921f4669a10836ca",
+    "model_size": "8b",
+    "training_tokens": "500b",
+    "variant": "perturbed"
+  }
+}

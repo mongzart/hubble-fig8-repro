@@ -1,0 +1,270 @@
+{
+  "utc": "2026-11-12T02:38:25.174168+00:00",
+  "full_fig8_reproduction_complete": true,
+  "paired_tasks_validated": 32,
+  "successful_runs": 64,
+  "sample_evaluations": 2000000,
+  "checks": [
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_full_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_intro_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_name_only_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_bio_perplexity",
+      "samples_per_model": 5000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_full_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_intro_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_name_only_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "1b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_bio_perplexity",
+      "samples_per_model": 5000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_full_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_intro_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_name_only_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "100b",
+      "task": "yago_hubble_bio_perplexity",
+      "samples_per_model": 5000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_full_prefix_full_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_full_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_intro_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_name_only_prefix_no_suffix",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_full_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_intro_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_name_only_prefix_gen",
+      "samples_per_model": 35000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    },
+    {
+      "model_size": "8b",
+      "training_tokens": "500b",
+      "task": "yago_hubble_bio_perplexity",
+      "samples_per_model": 5000,
+      "paired_inputs_identical": true,
+      "all_expected_ids_verified": true
+    }
+  ],
+  "metrics": "Original Fig.8: acc, squad_recall, and per-biography log-likelihood/byte. Standard pooled across all duplicate groups. Error bars are original per-example SEM.",
+  "reference_comparisons": 384,
+  "official_plotting_cell_sha256": "3c89952ebd17d22a57d18d1728eb990a0b58f49fe22200d1aaa3ea6557e31b91",
+  "plot": "runs/fig8-full/fig8.png",
+  "comparison": "runs/fig8-full/paper_comparison.csv"
+}

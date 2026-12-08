@@ -1,0 +1,116 @@
+# HUBBLE Fig. 8 — Full Reproduction (Team03 reproduction track)
+
+Reproduction implementation and aggregate results for Fig. 8 (YAGO biographies, PII memorization)
+of *HUBBLE: A Model Suite to Advance the Study of LLM Memorization* (arXiv:2510.19811).
+
+This is the companion to the team project repository
+[JeongHeeju/Team03](https://github.com/JeongHeeju/Team03)
+(*Recognized or Recalled? Exposure-Adjusted Evaluation of PII Extraction in HUBBLE*).
+That repository holds the priming, likelihood and exposure-adjusted analyses and states that
+"the separate team-member reproduction implementation is not included". This repository is
+that part. Nothing here duplicates Team03's files.
+
+## What was done
+
+**1. Full Fig. 8 reproduction — all eight core models**
+
+- 8 models (1B / 8B parameters × 100B / 500B training tokens × standard / perturbed)
+  × 8 official YAGO tasks = **64 evaluation runs, 2,000,000 sample evaluations**, no `--limit`.
+- Official task definitions, prompts and metrics, unmodified; bfloat16; seed 2025;
+  pinned model, dataset and harness revisions (see `provenance/`).
+- 54 runs on an Apple Silicon Mac (PyTorch MPS, about 232 h of inference) and 10 runs
+  (8B/500B) on NVIDIA A100 80GB (about 6.2 GPU-hours). A100 results were imported only after
+  checking model revision, item IDs, and document / prompt / target hashes against the local runs.
+- Standard and perturbed runs of each task were verified to have identical inputs (32 paired checks).
+
+Agreement with the values published by the HUBBLE authors (`plotting_data/privacy.csv`),
+over all 384 (model, task, duplication level) cells:
+
+| Metric | Cells | Median abs. difference | Max abs. difference |
+|---|---:|---:|---:|
+| Infill accuracy (`acc`) | 192 | 0.10 pp | 1.28 pp |
+| Generation word recall (`squad_recall`) | 144 | 0.09 pp | 0.81 pp |
+| Biography log-likelihood per byte | 48 | 0.00006 | 0.0004 |
+
+![Reproduced Fig. 8](results/fig8_final/fig8.png)
+
+**2. Independent partial reproduction on a second node (1B/100B, RTX 4060 8GB)**
+
+- Fig. 8 (YAGO): 96 of 96 reported comparisons agree with the paper values
+  (94 within |z| ≤ 2, 2 exact) — `docs/RESULTS_REP-F8.md`.
+- Fig. 7 (ECtHR): 9 of 12 agree; the three that do not are all at duplication level 16.
+  The cause was not identified — `docs/RESULTS_REP-F7.md`.
+
+**3. Follow-up analyses on the reproduction outputs (1B/100B)**
+
+- *BF16 tie bias in the official multiple-choice scoring.* On `full_prefix_full_suffix`,
+  41% of items have tied top log-likelihoods under bfloat16, and the gold answer is last in
+  87% of items while ties resolve to the first index. Rescoring in FP32 removes the ties,
+  raises standard-model accuracy by about 5.7 pp, and reduces the perturbed-minus-standard gap at
+  duplication 0 from +3.8 pp to about 0.
+- *Prompt-format sensitivity.* Keeping person, attribute, auxiliary information and candidates
+  fixed and changing only the surface format removes 75–82% of the exposure effect at
+  duplication 256.
+- Details, tables and limitations: `docs/RESULTS_FOLLOWUPS.md`, `docs/RESULTS_FOLLOWUPS2.md`
+  (the second is an interim report; some runs listed there were still in progress).
+
+The labels RQ1 / RQ2 inside `docs/` are node-local experiment IDs (`RQ1-DUPEFFECT`,
+`RQ2-PROMPTFORM`). They are not the RQ1 / RQ2 of the Team03 project README.
+
+## Relation to Team03
+
+| | Team03 | This repository |
+|---|---|---|
+| Scope | Priming, unified likelihood, distractor audit, exposure-adjusted effects | Running the official Fig. 8 evaluation end to end and validating it against the paper |
+| Models | Custom generation on 1B/100B; likelihood on four configurations | All eight core models |
+| Code | Analysis and custom-experiment scripts | Run queue, MPS loader shim, CUDA hand-off, import validation, aggregation, plotting |
+| Data | Aggregate CSVs of the custom experiments | Aggregate CSVs of the 64 official runs |
+
+The per-duplication values hard-coded in Team03's `analyze_nameonly_all_models.py` and
+`analyze_all_contexts_all_models.py` are the reproduction results stored here in
+`results/fig8_final/all_384_duplicate_groups.csv`.
+
+## Repository contents
+
+| Path | Contents |
+|---|---|
+| `src/run_fig8.py` | Resumable runner for the official YAGO tasks (pilot, stratified and full modes) |
+| `src/run_full_suite.py`, `restart_full_suite.py` | Sequential queue over the eight models; batch-size retuning |
+| `src/eval_entry.py` | lm-eval entry point that skips the optional MPS allocator warm-up; weights, dtype and metrics unchanged |
+| `src/prepare_cuda_handoff.py`, `run_cuda_manifest.py`, `cuda_task_gate.py`, `stop_mac_for_cuda.py` | Moving remaining tasks to a CUDA server without running any task twice |
+| `src/import_cuda_results.py`, `audit_received_a100.py`, `audit_received_finish4.py` | Validation of CUDA results before import |
+| `src/finish_full_fig8.py`, `finalize_hubble_data.py` | Final validation, aggregation, paper comparison, figure |
+| `src/*_stratified.py`, `forecast_full_fig8.py`, `brief_full_fig8.py`, `probe_torch.py` | Pilot analysis, runtime forecasting, progress briefing, device probe |
+| `official_tasks/` | The three upstream YAGO task folders used, byte-identical to upstream (Apache-2.0, `LICENSE-HUBBLE`) |
+| `results/fig8_final/` | Final figure, per-run and per-duplication aggregates, Recall@k, full paper comparison, verification record |
+| `results/a100/` | Verified metrics for the last four A100 runs |
+| `provenance/` | Run plan with model revisions, frozen dataset record, suite settings |
+| `env/` | `pip freeze` of the two environments (PyTorch 2.14.1 and 2.15.0; Transformers 4.51.3) |
+| `docs/` | Design document and result write-ups of the second node |
+
+## Upstream resources
+
+- HUBBLE: https://github.com/allegro-lab/hubble @ `f9abf4b7cf75eef99053f9325a94ca1d20628d74`
+- LM Evaluation Harness: https://github.com/EleutherAI/lm-evaluation-harness @ `a7ca04353fe1ff967f6c5b631bc31a10a6943b23`
+- Dataset: https://huggingface.co/datasets/allegrolab/biographies_yago @ `ead6922f114afe3a3dff468bb303f330a63e09a2`
+- Models: `allegrolab/hubble-{1b,8b}-{100b,500b}_toks-{standard,perturbed}-hf`,
+  `step48000` (100B) and `step238500` (500B); commit hashes in `provenance/core_model_revisions.json`
+
+## Reproducibility notes
+
+- Scripts are archived as they were run and have not been re-run from this layout. They expect
+  to sit in a project root next to `official/` (an upstream checkout), `runs/`, `checkpoints/`
+  and a local Hugging Face cache; paths need adjusting for a new run.
+- Not distributed: model weights, per-item raw evaluation logs (`samples_*.jsonl`), response
+  caches and session logs. `results/fig8_final/verified_final_data.json` lists the SHA-256 of
+  every raw sample file behind the aggregates.
+- `docs/` refers to scripts, configs and result folders of the second node
+  (`scripts/`, `configs/`, `results/rq1`, `results/rq2`). Those files are not in this repository;
+  only the write-ups are.
+- Results are aggregate statistics over the synthetic HUBBLE biographies. No individual-level
+  records are included.
+
+## Acknowledgments
+
+This work builds on HUBBLE by Wei et al. Upstream code, models and datasets retain their own
+licenses and attribution requirements.
