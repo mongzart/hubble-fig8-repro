@@ -1,0 +1,1 @@
+{"variant":"perturbed","task":"ecthr_hubble_full_prefix_gen","repo":"allegrolab/hubble-1b-100b_toks-perturbed-hf","commit":"2fda16ba79f0bc849315a14c6df452656eb08ed5","batch_size":1,"dtype":"bfloat16","platform":"windows-native","start":1793281534,"end":1793282254,"wall_sec":720,"rc":0}

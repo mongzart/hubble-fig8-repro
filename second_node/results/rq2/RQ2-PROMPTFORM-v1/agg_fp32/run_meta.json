@@ -1,0 +1,9 @@
+{
+ "experiment": "RQ2-PROMPTFORM-v1",
+ "n_items": 35000,
+ "n_boot": 1000,
+ "seed": 20261031,
+ "dtype": "float32",
+ "tie_rule": "first index (official)",
+ "F0_source": "repro yago_hubble_intro_prefix_no_suffix (prompt identical 35000/35000)"
+}

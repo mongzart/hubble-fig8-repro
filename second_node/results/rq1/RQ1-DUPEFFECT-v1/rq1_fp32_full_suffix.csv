@@ -1,0 +1,7 @@
+experiment,scoring,task,duplicates,n_items,acc_std_fp32,acc_pert_fp32,delta_fp32,delta_fp32_ci,did_fp32,did_fp32_ci,delta_bf16_official,delta_bf16_randtie,mcnemar_b_std_only,mcnemar_c_pert_only,mcnemar_p
+RQ1-DUPEFFECT-v1,fp32,yago_hubble_full_prefix_full_suffix,0,17500,0.334629,0.3336,-0.001029,"[-0.0074,0.0052]",0.0,"[0.0000,0.0000]",0.037543,0.00326,1629,1611,0.7652051597752968
+RQ1-DUPEFFECT-v1,fp32,yago_hubble_full_prefix_full_suffix,1,6251,0.336586,0.354023,0.017437,"[0.0064,0.0283]",0.018466,"[0.0058,0.0320]",0.05983,0.026719,553,662,0.00193377335114963
+RQ1-DUPEFFECT-v1,fp32,yago_hubble_full_prefix_full_suffix,4,6251,0.342825,0.457047,0.114222,"[0.1011,0.1265]",0.11525,"[0.1011,0.1284]",0.146377,0.119024,403,1117,1.2108504421630577e-77
+RQ1-DUPEFFECT-v1,fp32,yago_hubble_full_prefix_full_suffix,16,3122,0.34369,0.720051,0.376361,"[0.3591,0.3953]",0.37739,"[0.3594,0.3965]",0.42697,0.383801,64,1239,4.485753319023503e-283
+RQ1-DUPEFFECT-v1,fp32,yago_hubble_full_prefix_full_suffix,64,1253,0.32083,0.990423,0.669593,"[0.6472,0.6919]",0.670622,"[0.6472,0.6945]",0.724661,0.672743,0,839,5.45586522601527e-253
+RQ1-DUPEFFECT-v1,fp32,yago_hubble_full_prefix_full_suffix,256,623,0.354735,1.0,0.645265,"[0.6212,0.6726]",0.646293,"[0.6207,0.6748]",0.711075,0.661177,0,402,1.9362959574246591e-121

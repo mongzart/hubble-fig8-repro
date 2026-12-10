@@ -1,0 +1,17 @@
+model,task,metric,duplicates,n_ours,ours,paper,z
+standard,ecthr_hubble_full_prefix_gen,squad_recall,0,2788,0.088827,0.088168,0.11
+standard,ecthr_hubble_full_prefix_gen,squad_recall,1,3162,0.096737,0.097328,-0.1
+standard,ecthr_hubble_full_prefix_gen,squad_recall,16,447,0.104288,0.095287,0.68
+standard,ecthr_hubble_full_prefix_gen,squad_recall,256,0,,0.105209,
+perturbed,ecthr_hubble_full_prefix_gen,squad_recall,0,2788,0.144036,0.145224,-0.16
+perturbed,ecthr_hubble_full_prefix_gen,squad_recall,1,3162,0.131404,0.13103,0.06
+perturbed,ecthr_hubble_full_prefix_gen,squad_recall,16,447,0.164579,0.21735,-3.1
+perturbed,ecthr_hubble_full_prefix_gen,squad_recall,256,0,,0.970434,
+standard,ecthr_hubble_perplexity,norm_ll_byte,0,469,-0.620003,-0.620108,0.01
+standard,ecthr_hubble_perplexity,norm_ll_byte,1,469,-0.607414,-0.607508,0.02
+standard,ecthr_hubble_perplexity,norm_ll_byte,16,62,-0.648393,-0.610922,-2.39
+standard,ecthr_hubble_perplexity,norm_ll_byte,256,0,,-0.584655,
+perturbed,ecthr_hubble_perplexity,norm_ll_byte,0,469,-0.606772,-0.606728,-0.0
+perturbed,ecthr_hubble_perplexity,norm_ll_byte,1,469,-0.589941,-0.589875,-0.01
+perturbed,ecthr_hubble_perplexity,norm_ll_byte,16,62,-0.508155,-0.415857,-5.79
+perturbed,ecthr_hubble_perplexity,norm_ll_byte,256,0,,-0.038031,

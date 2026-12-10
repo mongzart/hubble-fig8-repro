@@ -1,0 +1,1 @@
+{"variant":"standard","task":"ecthr_hubble_full_prefix_gen","repo":"allegrolab/hubble-1b-100b_toks-standard-hf","commit":"4dbee5621774cc673f602aa8da787f8ea5f5924c","batch_size":1,"dtype":"bfloat16","platform":"windows-native","start":1793280764,"end":1793281463,"wall_sec":699,"rc":0}

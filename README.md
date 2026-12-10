@@ -43,7 +43,11 @@ over all 384 (model, task, duplication level) cells:
   (94 within |z| ≤ 2, 2 exact); split by attribute, the standard model has 7 mismatches and 6 borderline
   cells out of 588 — `docs/RESULTS_REP-F8.md`.
 - Fig. 7 (ECtHR): 9 of 12 agree; the three that do not are all at duplication level 16.
-  The cause was not identified — `docs/RESULTS_REP-F7.md`.
+  Later check (`second_node/EXPORT_NOTES.md` §4, `second_node/checks/ecthr_dup_check.csv`): the evaluation file
+  named in the official task (`biographies_ecthr_nodup_mapped`, 1,000 documents) has no documents at duplication 256
+  and only 62 of the 235 at duplication 16, while the published values correspond to the unmapped file
+  (1,267 documents). Re-evaluated on the unmapped file, all 8 likelihood cells agree with the paper (|z| ≤ 0.032).
+  The one generation mismatch was not re-run and remains open — `docs/RESULTS_REP-F7.md`.
 
 **3. Follow-up analyses on the reproduction outputs (1B/100B)**
 
@@ -55,7 +59,7 @@ over all 384 (model, task, duplication level) cells:
 - *Prompt-format sensitivity.* Keeping person, attribute, auxiliary information and candidates
   fixed and changing only the surface format removes 75–82% of the exposure effect at
   duplication 256.
-- Details, tables and limitations: `docs/RESULTS_FOLLOWUPS.md`, `docs/RESULTS_FOLLOWUPS2.md`
+- Details, tables and limitations: `docs/RESULTS_FOLLOWUPS.md`, `second_node/docs/RESULTS_FOLLOWUPS2.md`
   (the second is an interim report; some runs listed there were still in progress).
 
 The second-node tables that need no new inference were recomputed from the full runs here
@@ -72,7 +76,13 @@ The second-node tables that need no new inference were recomputed from the full 
   full / intro / name-only, against 0.730 / 0.321 / 0.122 and 0.877 / 0.352 / 0.076 on the second node.
 
 Not recomputed here, because they need new model runs: the FP32 rescoring, the prompt-format tasks and the
-ECtHR (Fig. 7) evaluation. For those, only the second-node write-ups are available.
+ECtHR (Fig. 7) evaluation. Their aggregate results, code, task definitions and final write-ups from the second node
+are in `second_node/` (FP32 by duplication level in `results/rq1/`, prompt-format v1 in BF16 and FP32 and v2 in BF16
+in `results/rq2/`, ECtHR and YAGO comparisons with the paper in `results/repro/`). All 16 runs that were still
+pending in the interim write-up of 2 November have finished (35,000 items each). The second node also repeated the
+e-mail `squad_f1` check on its own runs with the same outcome: recorded and recomputed values are equal in 36 of 36
+cells, and the official file has F1 = 0 with recall above 0 in 30 of them. Which computation produced the published
+e-mail F1 values was not determined.
 
 The labels RQ1 / RQ2 inside `docs/` are node-local experiment IDs (`RQ1-DUPEFFECT`,
 `RQ2-PROMPTFORM`). They are not the RQ1 / RQ2 of the Team03 project README.
@@ -86,7 +96,7 @@ on different hardware and software. These runs are part of this repository and a
 |---|---|---|
 | Official infill (`full` / `intro` / `name_only`, `no_suffix`), 1B/100B standard and perturbed, 35,000 items each | CUDA (RTX 4090), PyTorch 2.5.1, Transformers 4.46.3 | Apple MPS, PyTorch 2.14.1, Transformers 4.51.3; again on RTX 4060 |
 | Official generation (`full` / `intro` / `name_only`), 1B/100B | Rescored with a target-based `prefix_match` (script and paper; no aggregate file published) | Official `squad_recall`, `prefix_match`, `exact_match`, and the same target-based `prefix_match` rescoring applied to the runs here, for all eight models |
-| Exposure-adjusted effect, (P(k) - P(0)) - (S(k) - S(0)) | UUID and email infill, paired bootstrap with 20,000 draws | The same procedure on the independent runs here (UUID and email, three contexts, six levels); on the second node, the same contrast pooled over attributes for generation (`docs/RESULTS_FOLLOWUPS2.md`, called DiD there) |
+| Exposure-adjusted effect, (P(k) - P(0)) - (S(k) - S(0)) | UUID and email infill, paired bootstrap with 20,000 draws | The same procedure on the independent runs here (UUID and email, three contexts, six levels); on the second node, the same contrast pooled over attributes for generation (`second_node/docs/RESULTS_FOLLOWUPS2.md`, called DiD there) |
 
 Cross-check of the shared infill runs, per attribute and duplication level
 (`results/overlap_team03/infill_1b100b_cross_check.csv`, 252 cells: 2 models x 3 tasks x 7 attributes x 6 levels,
@@ -177,6 +187,7 @@ The per-duplication values hard-coded in Team03's `analyze_nameonly_all_models.p
 | `provenance/` | Run plan with model revisions, frozen dataset record, suite settings |
 | `env/` | `pip freeze` of the two environments (PyTorch 2.14.1 and 2.15.0; Transformers 4.51.3) |
 | `docs/` | Design document and result write-ups of the second node |
+| `second_node/` | Export from the second node (aggregates only): final write-ups, FP32 and prompt-format results, ECtHR and YAGO comparisons, scripts, task definitions, checks; `EXPORT_NOTES.md` describes scope and exclusions, `MANIFEST.csv` lists SHA-256 |
 
 ## Upstream resources
 

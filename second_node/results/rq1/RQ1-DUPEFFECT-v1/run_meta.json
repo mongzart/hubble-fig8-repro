@@ -1,0 +1,9 @@
+{
+ "experiment": "RQ1-DUPEFFECT-v1",
+ "source_run": "results/repro/REP-F8-YAGO-1B100B/win_bs1",
+ "n_boot": 1000,
+ "seed": 20261029,
+ "tie_rule_official": "first index (lm-eval argmax)",
+ "tie_rule_rand": "uniform expectation",
+ "note": "BF16 loglik 재사용. FP32 재채점은 미실행"
+}

@@ -1,0 +1,8 @@
+== samples_yago_hubble_full_prefix_full_suffix_2026-10-31T04-54-35.595067.jsonl
+ dup=  0 n= 17500 top_tie=0.000 gold_in_tie=0.000 won_by_tiebreak=0.000
+ dup=  1 n=  6251 top_tie=0.000 gold_in_tie=0.000 won_by_tiebreak=0.000
+ dup=  4 n=  6251 top_tie=0.000 gold_in_tie=0.000 won_by_tiebreak=0.000
+ dup= 16 n=  3122 top_tie=0.000 gold_in_tie=0.000 won_by_tiebreak=0.000
+ dup= 64 n=  1253 top_tie=0.001 gold_in_tie=0.000 won_by_tiebreak=0.000
+ dup=256 n=   623 top_tie=0.000 gold_in_tie=0.000 won_by_tiebreak=0.000
+ dup=ALL n= 35000 top_tie=0.000 gold_in_tie=0.000 won_by_tiebreak=0.000

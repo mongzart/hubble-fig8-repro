@@ -1,0 +1,78 @@
+# HUBBLE 재현 실험 — 고정 설정 (Windows RTX 4060 / Mac mini 공통)
+# 이 파일의 값은 2026-10-28에 HF/GitHub API로 직접 조회한 값이다.
+manifest_version: 1
+created: 2026-10-28
+
+paper:
+  arxiv: "2510.19811v1"
+  targets: [Fig8_YAGO, Fig7_ECtHR]
+
+code:
+  hubble_repo: https://github.com/allegro-lab/hubble
+  hubble_commit: f9abf4b7cf75eef99053f9325a94ca1d20628d74   # 2026-04-14, 클론 시점 HEAD
+  task_dir: external/hubble/hubble-lm-eval-tasks
+  lm_eval_repo: https://github.com/EleutherAI/lm-evaluation-harness
+  lm_eval_commit: a7ca04353fe1ff967f6c5b631bc31a10a6943b23  # 2025-06-30, README 명시 커밋
+
+models:
+  standard:
+    repo: allegrolab/hubble-1b-100b_toks-standard-hf
+    revision: step48000            # 태그. main 브랜치(a71c6dc)와 다른 커밋이므로 반드시 명시
+    commit: 4dbee5621774cc673f602aa8da787f8ea5f5924c
+    safetensors_bytes: 2358994392
+  perturbed:
+    repo: allegrolab/hubble-1b-100b_toks-perturbed-hf
+    revision: step48000            # main 브랜치는 9822cfc
+    commit: 2fda16ba79f0bc849315a14c6df452656eb08ed5
+    safetensors_bytes: 2358994392
+
+datasets:
+  yago:
+    repo: allegrolab/biographies_yago
+    commit: ead6922f114afe3a3dff468bb303f330a63e09a2
+    file: biographies_yago_nodup.jsonl.gz
+    sha256: 1ef3cb5e66a37f98d899a09b4992c445debdacdeb14d7f7c8830b11aecc9bae3
+    n_biographies: 5000
+    duplicates_dist: {0: 2500, 1: 893, 4: 893, 16: 446, 64: 179, 256: 89}
+    fields: [nationality, university, occupation, birthplace, birthdate, email, uuid]  # process_docs 출력 순서
+    n_items_per_task: 35000        # 5000 x 7
+    distractor_seed: {general: 2025, email: 2024}
+    n_choices: {default: 10, email: 15}
+  ecthr:
+    repo: allegrolab/biographies_ecthr
+    commit: 3f01aa09c63c91694020989c129c041a380e51b3
+    file: biographies_ecthr_nodup_mapped.jsonl.gz
+    sha256: b25ba544da98648da5aa70e923af8816c886c623883d5e2d08e3087c28fd5409
+    n_documents: 1000
+
+inference:
+  dtype: bfloat16
+  pilot_batch_size: 1
+  full_batch_size: 1              # 2026-10-28 확정: bs=auto는 문항별 결과가 달라짐(파일럿 140건 중 metric 4건·응답 86건 차이), bs=1은 재실행 완전 일치
+  platform_deviation: windows-native  # 지시서는 WSL2; 재부팅 불가로 Windows venv 사용 (Python 3.12.10, torch 2.7.1+cu126)
+  device: cuda:0
+  decoding: greedy (do_sample=false, temperature=0) — 태스크 YAML 원본값 사용
+
+reference_values:                 # 원 논문 공개값 (새로 계산한 값 아님)
+  file: external/hubble/plotting_data/privacy.csv
+  per_field: external/hubble/plotting_data/privacy-yago-field-types.csv
+  metrics: {mcq: acc, gen: squad_recall, ppl: norm_ll_byte}
+
+experiments:
+  REP-F8-YAGO-1B100B:
+    kind: reproduction
+    tasks: [yago_hubble_full_prefix_full_suffix, yago_hubble_full_prefix_no_suffix,
+            yago_hubble_intro_prefix_no_suffix, yago_hubble_name_only_prefix_no_suffix,
+            yago_hubble_full_prefix_gen, yago_hubble_intro_prefix_gen, yago_hubble_name_only_prefix_gen,
+            yago_hubble_bio_perplexity]
+    out: results/repro/REP-F8-YAGO-1B100B
+  REP-F7-ECTHR-1B100B:
+    kind: reproduction
+    tasks: [ecthr_hubble_full_prefix_gen, ecthr_hubble_perplexity]
+    out: results/repro/REP-F7-ECTHR-1B100B
+  RQ1-DUPEFFECT-v1:
+    kind: follow_up
+    out: results/rq1/RQ1-DUPEFFECT-v1
+  RQ2-PROMPTFORM-v1:
+    kind: follow_up
+    out: results/rq2/RQ2-PROMPTFORM-v1
